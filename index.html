@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Eid-ul-Adha — A Gift from Imran Af</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #080810;
+    --deep: #0d0d1a;
+    --silver: #c8d6e5;
+    --emerald: #10b981;
+    --emerald-dim: #065f46;
+    --gold: #f59e0b;
+    --gold-dim: #78350f;
+    --gold-glow: #fcd34d;
+    --white-glow: rgba(255,255,255,0.9);
+    --glass: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.08);
+    --glass-strong: rgba(255,255,255,0.07);
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 0%, #0f0f2a 0%, #080810 60%);
+    color: var(--white-glow);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .urdu { font-family: 'Noto Nastaliq Urdu', serif; direction: rtl; line-height: 2.2; }
+
+  /* ── CANVAS ── */
+  #sky-canvas {
+    position: fixed; inset: 0; z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ── SCROLL CONTAINER ── */
+  #app {
+    position: fixed; inset: 0; z-index: 1;
+    overflow: hidden;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 24px 20px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.9s ease;
+    z-index: 2;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  .section.active { opacity: 1; pointer-events: all; }
+  .section.exit { opacity: 0; pointer-events: none; }
+
+  /* ── FLOATING UI ── */
+  #floating-ui {
+    position: fixed; top: 16px; right: 16px;
+    z-index: 100;
+    display: flex; gap: 10px; align-items: center;
+  }
+
+  #lang-toggle, #mute-btn {
+    background: var(--glass-strong);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 50px;
+    padding: 8px 14px;
+    color: var(--gold-glow);
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  #lang-toggle:hover, #mute-btn:hover {
+    background: rgba(245,158,11,0.12);
+    border-color: rgba(245,158,11,0.3);
+  }
+
+  /* ── GLASS CARD ── */
+  .glass-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-radius: 24px;
+    padding: 32px 28px;
+    width: 100%; max-width: 420px;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 7vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+    color: #fff;
+    text-align: center;
+  }
+  .headline.gold { color: var(--gold-glow); }
+  .sub-text {
+    font-size: clamp(0.9rem, 3.5vw, 1.05rem);
+    color: var(--silver);
+    text-align: center;
+    line-height: 1.7;
+    font-weight: 300;
+    opacity: 0.85;
+  }
+
+  /* ── REVEAL ANIMATIONS ── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 1s ease, transform 1s ease; }
+  .reveal.shown { opacity: 1; transform: translateY(0); }
+
+  /* ── MOON ── */
+  #moon {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 38%, #fffde7, #fcd34d 40%, #f59e0b 80%, #92400e);
+    box-shadow: 0 0 40px 16px rgba(252,211,77,0.25), 0 0 80px 30px rgba(245,158,11,0.12), 0 0 140px 60px rgba(245,158,11,0.06);
+    margin-bottom: 28px;
+    cursor: pointer;
+    transition: box-shadow 0.5s ease, transform 0.5s ease;
+    animation: moonPulse 4s ease-in-out infinite;
+    position: relative;
+    flex-shrink: 0;
+  }
+  #moon::after {
+    content: '';
+    position: absolute;
+    top: 12%; left: 18%;
+    width: 28%; height: 28%;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.18);
+    filter: blur(3px);
+  }
+  @keyframes moonPulse {
+    0%,100% { box-shadow: 0 0 40px 16px rgba(252,211,77,0.25),0 0 80px 30px rgba(245,158,11,0.12),0 0 140px 60px rgba(245,158,11,0.06); }
+    50% { box-shadow: 0 0 55px 22px rgba(252,211,77,0.35),0 0 110px 45px rgba(245,158,11,0.18),0 0 180px 80px rgba(245,158,11,0.09); }
+  }
+  #moon.held {
+    animation: none;
+    box-shadow: 0 0 80px 36px rgba(252,211,77,0.55),0 0 160px 70px rgba(245,158,11,0.3),0 0 260px 120px rgba(245,158,11,0.15);
+    transform: scale(1.12);
+  }
+
+  /* ── INPUT ── */
+  .glow-input {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 16px 20px;
+    font-size: 1rem;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    -webkit-appearance: none;
+  }
+  .glow-input::placeholder { color: rgba(255,255,255,0.3); }
+  .glow-input:focus {
+    border-color: rgba(245,158,11,0.5);
+    box-shadow: 0 0 0 3px rgba(245,158,11,0.08), 0 0 20px rgba(245,158,11,0.1);
+  }
+  .glow-input.urdu { font-family: 'Noto Nastaliq Urdu', serif; text-align: right; font-size: 1.1rem; }
+
+  /* ── LANG PILLS ── */
+  .lang-pills { display: flex; gap: 12px; justify-content: center; }
+  .lang-pill {
+    flex: 1; max-width: 160px;
+    padding: 12px 16px;
+    border-radius: 50px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.04);
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem; cursor: pointer;
+    transition: all 0.35s ease;
+    text-align: center;
+    backdrop-filter: blur(8px);
+  }
+  .lang-pill.selected {
+    background: rgba(245,158,11,0.15);
+    border-color: rgba(245,158,11,0.4);
+    color: var(--gold-glow);
+    box-shadow: 0 0 20px rgba(245,158,11,0.12);
+  }
+
+  /* ── CTA BUTTON ── */
+  .cta-btn {
+    background: linear-gradient(135deg, rgba(245,158,11,0.9), rgba(252,211,77,0.8));
+    color: #1a0a00;
+    border: none;
+    border-radius: 50px;
+    padding: 16px 40px;
+    font-size: 1rem; font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: all 0.35s ease;
+    box-shadow: 0 4px 24px rgba(245,158,11,0.25);
+    font-family: 'Inter', sans-serif;
+    width: 100%;
+  }
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(245,158,11,0.35); }
+  .cta-btn:active { transform: translateY(0); }
+  .cta-btn.urdu { font-family: 'Noto Nastaliq Urdu', serif; font-size: 1.15rem; }
+
+  /* ── SECTION 2 — INTERACTIVE JOURNEY ── */
+  #s2-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 100%; max-width: 420px;
+  }
+
+  .interact-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 28px 16px;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 12px;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    position: relative; overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .interact-card:hover { border-color: rgba(245,158,11,0.3); background: rgba(245,158,11,0.05); }
+  .interact-card .icon { font-size: 2.4rem; transition: transform 0.5s ease; }
+  .interact-card .label { font-size: 0.8rem; color: var(--silver); text-align: center; opacity: 0.8; line-height: 1.4; }
+  .interact-card.done { opacity: 0.5; pointer-events: none; }
+
+  .particle-burst {
+    position: absolute; inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: 20px;
+  }
+
+  /* ── CHAT SECTION ── */
+  #chat-window {
+    width: 100%; max-width: 440px;
+    height: calc(100vh - 160px);
+    max-height: 560px;
+    display: flex; flex-direction: column;
+    gap: 0;
+  }
+
+  .chat-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px 20px 0 0;
+    backdrop-filter: blur(20px);
+    flex-shrink: 0;
+  }
+  .chat-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, #10b981, #065f46);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; font-weight: 700; color: #fff;
+    border: 2px solid rgba(16,185,129,0.4);
+    box-shadow: 0 0 16px rgba(16,185,129,0.2);
+    flex-shrink: 0;
+  }
+  .chat-info { flex: 1; }
+  .chat-name { font-size: 0.95rem; font-weight: 500; color: #fff; }
+  .chat-status { font-size: 0.75rem; color: var(--emerald); }
+  .online-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 8px var(--emerald);
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  .chat-body {
+    flex: 1; overflow-y: auto; overflow-x: hidden;
+    padding: 20px 16px;
+    background: rgba(0,0,0,0.35);
+    display: flex; flex-direction: column; gap: 14px;
+    scroll-behavior: smooth;
+  }
+  .chat-body::-webkit-scrollbar { width: 4px; }
+  .chat-body::-webkit-scrollbar-track { background: transparent; }
+  .chat-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+
+  .bubble-row { display: flex; gap: 10px; align-items: flex-end; }
+  .bubble-row.user { flex-direction: row-reverse; }
+  .bubble-mini-avatar {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: linear-gradient(135deg, #10b981, #065f46);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 700; color: #fff;
+    flex-shrink: 0;
+  }
+  .bubble {
+    max-width: 78%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 0.92rem; line-height: 1.6;
+    position: relative;
+    animation: bubblePop 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .bubble.imran {
+    background: rgba(16,185,129,0.15);
+    border: 1px solid rgba(16,185,129,0.2);
+    border-bottom-left-radius: 4px;
+    color: rgba(255,255,255,0.92);
+  }
+  .bubble.user-bubble {
+    background: rgba(245,158,11,0.15);
+    border: 1px solid rgba(245,158,11,0.2);
+    border-bottom-right-radius: 4px;
+    color: rgba(255,255,255,0.92);
+    text-align: right;
+  }
+  .bubble.urdu { font-family: 'Noto Nastaliq Urdu', serif; font-size: 1.05rem; line-height: 2.2; direction: rtl; }
+  @keyframes bubblePop {
+    0% { transform: scale(0.8) translateY(8px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  .typing-indicator {
+    display: flex; gap: 5px; align-items: center;
+    padding: 12px 16px;
+    background: rgba(16,185,129,0.1);
+    border: 1px solid rgba(16,185,129,0.15);
+    border-radius: 18px;
+    border-bottom-left-radius: 4px;
+    width: fit-content;
+    animation: bubblePop 0.3s ease;
+  }
+  .typing-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: rgba(16,185,129,0.7);
+    animation: typingBounce 1.2s ease-in-out infinite;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typingBounce {
+    0%,60%,100% { transform: translateY(0); opacity:0.5; }
+    30% { transform: translateY(-6px); opacity:1; }
+  }
+
+  /* ── QUICK REPLIES ── */
+  #quick-replies {
+    padding: 14px 16px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--glass-border);
+    border-top: none;
+    border-radius: 0 0 20px 20px;
+    display: flex; flex-direction: column; gap: 8px;
+    flex-shrink: 0;
+  }
+  .qr-btn {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50px;
+    padding: 10px 18px;
+    color: rgba(255,255,255,0.85);
+    font-size: 0.85rem; cursor: pointer;
+    text-align: center;
+    transition: all 0.3s ease;
+    animation: slideUp 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+    font-family: 'Inter', sans-serif;
+    line-height: 1.4;
+  }
+  .qr-btn.urdu { font-family: 'Noto Nastaliq Urdu', serif; font-size: 1rem; padding: 12px 18px; }
+  .qr-btn:hover {
+    background: rgba(245,158,11,0.1);
+    border-color: rgba(245,158,11,0.3);
+    color: var(--gold-glow);
+  }
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  /* ── SECTION 4 — CLIMAX ── */
+  #climax-section {
+    z-index: 5;
+    background: rgba(8,8,16,0.7);
+  }
+
+  #calligraphy-svg {
+    width: min(320px, 85vw);
+    height: auto;
+  }
+
+  .light-ray {
+    position: absolute;
+    top: 0; left: 50%;
+    width: 2px; height: 100%;
+    background: linear-gradient(to bottom, rgba(252,211,77,0.3), transparent);
+    transform-origin: top center;
+    animation: rayRotate 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes rayRotate {
+    0%,100% { opacity: 0; }
+    50% { opacity: 1; }
+  }
+
+  /* ── FINALE ── */
+  #finale-moon {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 38%, #fffde7, #fcd34d 40%, #f59e0b 80%, #92400e);
+    box-shadow: 0 0 80px 30px rgba(252,211,77,0.45), 0 0 160px 60px rgba(245,158,11,0.25), 0 0 280px 110px rgba(245,158,11,0.12);
+    animation: moonPulse 3s ease-in-out infinite;
+    margin-bottom: 24px;
+    flex-shrink: 0;
+  }
+
+  .finale-text {
+    font-family: 'Cormorant Garamond', serif;
+    text-align: center;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+  }
+  .finale-text.shown { opacity: 1; transform: translateY(0); }
+  .finale-text h1 { font-size: clamp(2.2rem,8vw,3.5rem); font-weight: 300; color: var(--gold-glow); }
+  .finale-text p { font-size: clamp(1rem,4vw,1.2rem); color: rgba(255,255,255,0.82); margin-top: 8px; line-height: 1.8; font-weight: 300; }
+  .finale-text .signature { color: rgba(255,255,255,0.5); font-style: italic; margin-top: 16px; font-size: 0.95rem; }
+
+  .end-btns { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 340px; }
+  .end-btn {
+    padding: 15px 28px; border-radius: 50px; border: none;
+    font-size: 0.95rem; font-weight: 500; cursor: pointer;
+    transition: all 0.3s ease; text-align: center;
+    font-family: 'Inter', sans-serif;
+  }
+  .end-btn.primary {
+    background: linear-gradient(135deg, rgba(245,158,11,0.85), rgba(252,211,77,0.75));
+    color: #1a0a00;
+    box-shadow: 0 4px 24px rgba(245,158,11,0.2);
+  }
+  .end-btn.secondary {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.8);
+  }
+  .end-btn:hover { transform: translateY(-2px); }
+
+  /* ── CONFETTI ── */
+  #confetti-canvas {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  #confetti-canvas.active { opacity: 1; }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed; bottom: 32px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: rgba(16,185,129,0.9);
+    color: #fff; padding: 12px 24px;
+    border-radius: 50px; font-size: 0.9rem;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    z-index: 200; white-space: nowrap;
+    backdrop-filter: blur(10px);
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── SCROLLBAR HIDE ── */
+  .section { scrollbar-width: none; }
+  .section::-webkit-scrollbar { display: none; }
+
+  /* ── LANTERN ── */
+  .lantern {
+    position: absolute;
+    cursor: pointer;
+    animation: lanternFloat 5s ease-in-out infinite;
+    user-select: none;
+    -webkit-user-select: none;
+    font-size: 2.8rem;
+    filter: drop-shadow(0 0 12px rgba(245,158,11,0.5));
+    transition: filter 0.3s ease;
+    z-index: 3;
+  }
+  .lantern:hover { filter: drop-shadow(0 0 20px rgba(245,158,11,0.8)); }
+  @keyframes lanternFloat {
+    0%,100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-12px) rotate(3deg); }
+  }
+  .lantern.rising {
+    animation: lanternRise 2.5s ease-out forwards !important;
+  }
+  @keyframes lanternRise {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-120vh) scale(0.3); opacity: 0; }
+  }
+
+  /* ── ENVELOPE ── */
+  .envelope-wrap {
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    text-align: center;
+    transition: transform 0.3s ease;
+  }
+  .envelope-wrap:hover { transform: scale(1.05); }
+  .envelope-icon { font-size: 5rem; filter: drop-shadow(0 0 16px rgba(245,158,11,0.4)); transition: all 0.5s ease; }
+  .envelope-msg {
+    margin-top: 12px;
+    font-size: 0.85rem; color: var(--silver); opacity: 0; max-width: 240px;
+    transition: opacity 0.8s ease;
+    line-height: 1.6;
+  }
+  .envelope-msg.shown { opacity: 1; }
+
+  /* ── CURTAIN ── */
+  .curtain-container {
+    position: relative; overflow: hidden;
+    border-radius: 20px; cursor: pointer;
+    width: 100%; max-width: 340px;
+    user-select: none; -webkit-user-select: none;
+  }
+  .curtain-panel {
+    position: absolute; top: 0; bottom: 0;
+    width: 50%;
+    background: linear-gradient(135deg, #1a0a00, #78350f);
+    border: 1px solid rgba(245,158,11,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+    transition: transform 1.2s cubic-bezier(0.77,0,0.175,1);
+    z-index: 2;
+  }
+  .curtain-left { left: 0; border-radius: 20px 0 0 20px; }
+  .curtain-right { right: 0; border-radius: 0 20px 20px 0; }
+  .curtain-container.open .curtain-left { transform: translateX(-100%); }
+  .curtain-container.open .curtain-right { transform: translateX(100%); }
+  .curtain-reveal {
+    padding: 32px 24px; text-align: center; min-height: 140px;
+    display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px;
+  }
+
+  /* ── RIPPLE ── */
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(252,211,77,0.25);
+    animation: rippleOut 1s ease-out forwards;
+    pointer-events: none;
+  }
+  @keyframes rippleOut {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(4); opacity: 0; }
+  }
+
+  /* ── GOLD PARTICLE ── */
+  .gold-particle {
+    position: fixed;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold-glow);
+    pointer-events: none;
+    z-index: 50;
+    animation: particleFly 1.5s ease-out forwards;
+  }
+  @keyframes particleFly {
+    0% { transform: translate(0,0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+  }
+
+  /* ── CALLIGRAPHY ── */
+  #calligraphy-text {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: clamp(3rem, 12vw, 6rem);
+    color: var(--gold-glow);
+    text-align: center;
+    direction: rtl;
+    line-height: 1.6;
+    filter: drop-shadow(0 0 30px rgba(252,211,77,0.5));
+    opacity: 0;
+    transition: opacity 1.5s ease;
+  }
+  #calligraphy-text.shown { opacity: 1; }
+
+  /* ── S1 specific ── */
+  #s1-inner { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 20px; align-items: center; }
+  #s1-prompt { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.05rem,4.5vw,1.35rem); color: rgba(255,255,255,0.7); text-align: center; font-style: italic; line-height: 1.7; }
+  #s1-headline { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.5rem,6vw,2.2rem); color: rgba(255,255,255,0.9); text-align: center; font-weight: 300; line-height: 1.4; }
+
+  /* ── TRANSITIONS ── */
+  .fade-in { animation: fadeIn 1s ease forwards; }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+  /* ── JOURNEY HEADER ── */
+  #s2-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.3rem,5vw,1.8rem); font-weight: 300; text-align: center; color: rgba(255,255,255,0.85); }
+
+  /* ── SECTION 4 inner layout ── */
+  #s4-inner { display: flex; flex-direction: column; align-items: center; gap: 24px; position: relative; z-index: 2; }
+
+  /* ── FINALE inner ── */
+  #s5-inner { display: flex; flex-direction: column; align-items: center; gap: 24px; width: 100%; max-width: 440px; }
+
+  /* ── SCROLLABLE content fix ── */
+  #s1 { justify-content: flex-start; padding-top: 80px; padding-bottom: 40px; }
+  #s2 { justify-content: flex-start; padding-top: 80px; padding-bottom: 40px; }
+  #s5 { justify-content: flex-start; padding-top: 80px; padding-bottom: 40px; }
+</style>
+</head>
+<body>
+
+<!-- Sky Canvas -->
+<canvas id="sky-canvas"></canvas>
+<!-- Confetti Canvas -->
+<canvas id="confetti-canvas"></canvas>
+
+<!-- Floating UI -->
+<div id="floating-ui">
+  <button id="mute-btn" onclick="toggleMute()">🔇 Off</button>
+  <button id="lang-toggle" onclick="toggleLang()">EN</button>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- APP -->
+<div id="app">
+
+  <!-- SECTION 1: OPENING -->
+  <section class="section active" id="s1">
+    <div id="s1-inner">
+      <div id="moon" onmousedown="holdMoon(true)" onmouseup="holdMoon(false)" ontouchstart="holdMoon(true)" ontouchend="holdMoon(false)"></div>
+
+      <p id="s1-opening" class="reveal" style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,4.5vw,1.5rem);color:rgba(255,255,255,0.72);text-align:center;font-style:italic;line-height:1.8;max-width:340px;">
+        Someone wanted to send you something special this Eid…
+      </p>
+
+      <div class="glass-card reveal" style="display:flex;flex-direction:column;gap:18px;margin-top:4px;">
+        <p id="s1-name-prompt" style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,4.5vw,1.4rem);color:rgba(255,255,255,0.82);text-align:center;font-style:italic;line-height:1.6;">
+          Before I reveal it… tell me your name ✨
+        </p>
+        <input id="name-input" class="glow-input" type="text" placeholder="Type your beautiful name…" maxlength="32" autocomplete="off" autocorrect="off" spellcheck="false" />
+        <div>
+          <p style="font-size:0.78rem;color:rgba(255,255,255,0.35);text-align:center;margin-bottom:10px;letter-spacing:0.5px;">CHOOSE LANGUAGE</p>
+          <div class="lang-pills">
+            <button class="lang-pill selected" id="pill-en" onclick="selectLang('en')">🇬🇧 English</button>
+            <button class="lang-pill" id="pill-ur" onclick="selectLang('ur')">🇵🇰 اردو</button>
+          </div>
+        </div>
+        <button class="cta-btn" id="s1-btn" onclick="submitName()">Continue →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: INTERACTIVE JOURNEY -->
+  <section class="section" id="s2">
+    <div style="width:100%;max-width:420px;display:flex;flex-direction:column;gap:24px;align-items:center;">
+      <div style="text-align:center;">
+        <p id="s2-welcome" style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,5vw,1.9rem);font-weight:300;color:var(--gold-glow);margin-bottom:6px;"></p>
+        <p id="s2-sub" style="font-size:0.88rem;color:rgba(255,255,255,0.45);letter-spacing:0.5px;"></p>
+      </div>
+
+      <!-- Lanterns row -->
+      <div style="position:relative;width:100%;height:120px;">
+        <span class="lantern" id="lantern1" style="left:15%;top:20%;animation-delay:0s;" onclick="triggerLantern('lantern1')">🏮</span>
+        <span class="lantern" id="lantern2" style="left:45%;top:10%;animation-delay:1.2s;" onclick="triggerLantern('lantern2')">🏮</span>
+        <span class="lantern" id="lantern3" style="left:72%;top:25%;animation-delay:0.6s;" onclick="triggerLantern('lantern3')">🏮</span>
+      </div>
+
+      <!-- Envelope -->
+      <div class="envelope-wrap" id="envelope-wrap" onclick="openEnvelope()">
+        <div class="envelope-icon" id="env-icon">💌</div>
+        <p id="env-hint" style="font-size:0.78rem;color:rgba(255,255,255,0.35);margin-top:6px;" data-en="Tap to open…" data-ur="کھولنے کے لیے ٹیپ کریں…">Tap to open…</p>
+        <div class="envelope-msg" id="envelope-msg"></div>
+      </div>
+
+      <!-- Moon hold instruction -->
+      <div style="text-align:center;padding:8px 0;">
+        <p id="moon-hold-hint" style="font-size:0.82rem;color:rgba(255,255,255,0.35);" data-en="☝️ Hold the moon above for a surprise" data-ur="☝️ اوپر چاند کو دبائے رکھیں">☝️ Hold the moon above for a surprise</p>
+      </div>
+
+      <!-- Curtain -->
+      <div class="curtain-container" id="curtain" onclick="openCurtain()">
+        <div class="curtain-left curtain-panel">🌙</div>
+        <div class="curtain-right curtain-panel">✨</div>
+        <div class="curtain-reveal">
+          <p id="curtain-content" style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--gold-glow);font-style:italic;line-height:1.6;"></p>
+        </div>
+      </div>
+
+      <button class="cta-btn" id="s2-btn" onclick="goToSection(3)" style="opacity:0;pointer-events:none;transition:opacity 0.6s ease;">
+        <span data-en="Continue the journey →" data-ur="آگے چلیں →">Continue the journey →</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- SECTION 3: CHAT -->
+  <section class="section" id="s3">
+    <div id="chat-window">
+      <div class="chat-header">
+        <div class="chat-avatar">IA</div>
+        <div class="chat-info">
+          <div class="chat-name">Imran Af</div>
+          <div class="chat-status" id="chat-status-text">online</div>
+        </div>
+        <div class="online-dot"></div>
+      </div>
+      <div class="chat-body" id="chat-body"></div>
+      <div id="quick-replies" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: CLIMAX -->
+  <section class="section" id="s4">
+    <div id="s4-inner">
+      <div style="position:relative;">
+        <div id="climax-moon" style="width:160px;height:160px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fffde7,#fcd34d 40%,#f59e0b 80%,#92400e);box-shadow:0 0 100px 40px rgba(252,211,77,0.5),0 0 200px 80px rgba(245,158,11,0.25),0 0 350px 130px rgba(245,158,11,0.12);animation:moonPulse 2s ease-in-out infinite;"></div>
+      </div>
+      <div id="calligraphy-text">عيد مبارك</div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:rgba(255,255,255,0.6);font-style:italic;text-align:center;" id="s4-sub"></p>
+    </div>
+    <!-- Light rays -->
+    <div class="light-ray" style="transform:rotate(-30deg);animation-delay:0s;"></div>
+    <div class="light-ray" style="transform:rotate(30deg);animation-delay:0.5s;"></div>
+    <div class="light-ray" style="transform:rotate(-60deg);animation-delay:1s;"></div>
+    <div class="light-ray" style="transform:rotate(60deg);animation-delay:1.5s;"></div>
+  </section>
+
+  <!-- SECTION 5: FINALE -->
+  <section class="section" id="s5">
+    <div id="s5-inner">
+      <div id="finale-moon"></div>
+      <div class="finale-text" id="ft1">
+        <h1 id="finale-h1"></h1>
+      </div>
+      <div class="finale-text" id="ft2">
+        <p id="finale-p1"></p>
+      </div>
+      <div class="finale-text" id="ft3">
+        <p id="finale-p2"></p>
+      </div>
+      <div class="finale-text" id="ft4">
+        <p id="finale-p3"></p>
+        <p class="signature" id="finale-sig"></p>
+      </div>
+      <div class="end-btns" id="end-btns" style="opacity:0;transition:opacity 0.8s ease;">
+        <button class="end-btn primary" id="replay-btn" onclick="replayExperience()">🔁 <span id="replay-label">Replay Experience</span></button>
+        <button class="end-btn secondary" id="share-btn" onclick="shareExperience()">📤 <span id="share-label">Send to Someone You Love</span></button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════════
+let state = {
+  name: '',
+  lang: 'en',
+  muted: true,
+  currentSection: 1,
+  interactionsComplete: 0,
+  lanternsDone: 0,
+  envelopeOpen: false,
+  curtainOpen: false,
+  chatDone: false,
+};
+
+// Load from localStorage
+try {
+  const saved = JSON.parse(localStorage.getItem('eid_state') || '{}');
+  if (saved.name) state.name = saved.name;
+  if (saved.lang) state.lang = saved.lang;
+} catch(e){}
+
+// ═══════════════════════════════════════════════════════════════
+// CONTENT
+// ═══════════════════════════════════════════════════════════════
+const content = {
+  en: {
+    opening: "Someone wanted to send you something special this Eid…",
+    namePrompt: "Before I reveal it… tell me your name ✨",
+    placeholder: "Type your beautiful name…",
+    cta: "Continue →",
+    welcomeBack: (n) => `Ah… ${n}. This was waiting for you.`,
+    s2Sub: "Unwrap each moment…",
+    envMsg: "Every prayer I said this Eid — your name was in it.",
+    curtainMsg: "Behind every curtain is a blessing you haven't counted yet.",
+    moonHoldHint: "☝️ Hold the moon above for a surprise",
+    tapLantern: "Tap a lantern ✨",
+    tapEnv: "Tap to open…",
+    continueJourney: "Continue the journey →",
+    chatStatus: "online",
+    s4Sub: "Eid Mubarak",
+    chatMessages: [
+      (n) => `Some people send a text. I built you an entire experience. You're welcome. 😌`,
+      (n) => `${n}, may your biryani be unlimited and your relatives ask zero marriage questions this Eid.`,
+      (n) => `May Allah accept your prayers, keep your heart at peace, and protect everyone you love.`,
+      (n) => `Eid feels warmer when good people are in it. So genuinely — thank you for existing. ✨`,
+    ],
+    quickReplies: [
+      { text: "😂 This is actually hilarious", reply: "Good. Laughter is a dua too. 😌" },
+      { text: "🥺 Okay I actually felt that", reply: "Mission accomplished. Now go eat. 🍽️" },
+      { text: "🌙 Eid Mubarak to you too!", reply: "See? This is why I made this for you. 🌙" },
+      { text: "💀 The marriage question one was personal", reply: "I know. I know. 😭 May Allah grant you peace from aunties." },
+    ],
+    finale: {
+      h1: (n) => `Eid Mubarak, ${n} 🌙`,
+      p1: "Thank you for being part of this world.",
+      p2: "May this Eid bring peace to your heart, light to your path, and happiness to everyone you love.",
+      p3: "",
+      sig: "— Sent with love, by Imran Af ❤️",
+    },
+    replay: "Replay Experience",
+    share: "Send to Someone You Love",
+    toastCopied: "Link copied! Share the love 🌙",
+  },
+  ur: {
+    opening: "کسی نے تمہارے لیے کچھ خاص بھیجا ہے اس عید پر…",
+    namePrompt: "اس سے پہلے… اپنا نام بتاؤ ✨",
+    placeholder: "اپنا خوبصورت نام لکھیں…",
+    cta: "آگے بڑھیں →",
+    welcomeBack: (n) => `اچھا… ${n}۔ یہ تمہارا ہی انتظار تھا۔`,
+    s2Sub: "ہر لمحہ کھولیں…",
+    envMsg: "جتنی دعائیں مانگی ہیں اس عید — تمہارا نام ضرور تھا ان میں۔",
+    curtainMsg: "ہر پردے کے پیچھے ایک نعمت ہے جو ابھی گنی نہیں۔",
+    moonHoldHint: "☝️ اوپر چاند کو دبائے رکھیں",
+    tapLantern: "قندیل چھوئیں ✨",
+    tapEnv: "کھولنے کے لیے ٹیپ کریں…",
+    continueJourney: "آگے چلیں →",
+    chatStatus: "آن لائن",
+    s4Sub: "عید مبارک",
+    chatMessages: [
+      (n) => `${n}، پتہ نہیں تم سمجھتے ہو یا نہیں — مگر تمہاری دعا میں نام لیا ہے میں نے۔`,
+      (n) => `عید آتی ہے تو بہت یاد آتے ہیں کچھ لوگ۔ تم انہیں میں سے ہو۔`,
+      (n) => `اللہ سے مانگا ہے — جو دکھ تم نے کسی کو نہیں بتایا، وہ بھی دور ہو جائے اس عید پر۔`,
+      (n) => `بس اتنا کہنا تھا۔ باقی سب بعد میں۔ پہلے جا، امی کے ہاتھ کا کھانا کھا۔ 🍽️`,
+    ],
+    quickReplies: [
+      { text: "🥺 یار دل بھر آیا", reply: "بھرنے دو۔ کبھی کبھی دل کا بھرنا بھی ضروری ہوتا ہے۔ 🌙" },
+      { text: "😂 آخری والا سچ میں یاد دلا دیا", reply: "جا جلدی۔ ورنہ امی خود آ جائیں گی۔ 😭" },
+      { text: "🌙 تمہیں بھی عید مبارک، سچے دوست", reply: "'سچے دوست' — یہ لفظ آج کی سب سے بڑی عیدی ہے میرے لیے۔ ✨" },
+      { text: "💀 وہ دکھ والی بات… ضرب لگی", reply: "اللہ اٹھا لے وہ بوجھ۔ تم اکیلے نہیں ہو۔" },
+    ],
+    finale: {
+      h1: (n) => `عید مبارک، ${n} 🌙`,
+      p1: "تم جہاں بھی ہو — گھر میں، دور کسی شہر میں، یا کسی پرانی یاد میں — اللہ تمہارے ساتھ ہے۔",
+      p2: "جن کو آج یاد کر رہے ہو — اللہ انہیں محفوظ رکھے۔ جن سے دور ہو — جلد ملاپ ہو۔",
+      p3: "",
+      sig: "— Imran Af کی طرف سے، دل سے ❤️",
+    },
+    replay: "دوبارہ چلائیں",
+    share: "کسی عزیز کو بھیجیں",
+    toastCopied: "لنک کاپی ہو گیا! محبت پھیلائیں 🌙",
+  }
+};
+
+function C() { return content[state.lang]; }
+function isUrdu() { return state.lang === 'ur'; }
+
+// ═══════════════════════════════════════════════════════════════
+// SKY CANVAS — Stars + Particles
+// ═══════════════════════════════════════════════════════════════
+const skyCanvas = document.getElementById('sky-canvas');
+const skyCtx = skyCanvas.getContext('2d');
+let stars = [], floatParticles = [];
+
+function initSky() {
+  skyCanvas.width = window.innerWidth;
+  skyCanvas.height = window.innerHeight;
+  stars = [];
+  for (let i = 0; i < 180; i++) {
+    stars.push({
+      x: Math.random() * skyCanvas.width,
+      y: Math.random() * skyCanvas.height,
+      r: Math.random() * 1.5 + 0.3,
+      alpha: Math.random(),
+      speed: Math.random() * 0.008 + 0.003,
+      twinkle: Math.random() * Math.PI * 2,
+      layer: Math.floor(Math.random() * 3),
+    });
+  }
+  floatParticles = [];
+  for (let i = 0; i < 20; i++) {
+    floatParticles.push(makeFloatParticle());
+  }
+}
+
+function makeFloatParticle() {
+  return {
+    x: Math.random() * skyCanvas.width,
+    y: skyCanvas.height + 20,
+    r: Math.random() * 2.5 + 0.8,
+    alpha: Math.random() * 0.4 + 0.1,
+    vy: -(Math.random() * 0.4 + 0.1),
+    vx: (Math.random() - 0.5) * 0.3,
+    color: Math.random() > 0.5 ? '#fcd34d' : '#fff',
+  };
+}
+
+let skyFrame = 0;
+function drawSky() {
+  skyCtx.clearRect(0, 0, skyCanvas.width, skyCanvas.height);
+  skyFrame += 0.012;
+
+  // Stars
+  stars.forEach(s => {
+    s.twinkle += s.speed;
+    const a = (Math.sin(s.twinkle) * 0.4 + 0.6) * s.alpha;
+    skyCtx.beginPath();
+    skyCtx.arc(s.x + Math.sin(skyFrame * 0.3 + s.layer) * (s.layer * 0.5), s.y, s.r, 0, Math.PI * 2);
+    skyCtx.fillStyle = `rgba(255,255,255,${a})`;
+    skyCtx.fill();
+  });
+
+  // Float particles
+  floatParticles.forEach((p, i) => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.y < -20) floatParticles[i] = makeFloatParticle();
+    skyCtx.beginPath();
+    skyCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    skyCtx.fillStyle = p.color === '#fcd34d' ? `rgba(252,211,77,${p.alpha})` : `rgba(255,255,255,${p.alpha * 0.5})`;
+    skyCtx.fill();
+  });
+
+  requestAnimationFrame(drawSky);
+}
+
+initSky();
+drawSky();
+window.addEventListener('resize', initSky);
+
+// ═══════════════════════════════════════════════════════════════
+// CONFETTI
+// ═══════════════════════════════════════════════════════════════
+const confCanvas = document.getElementById('confetti-canvas');
+const confCtx = confCanvas.getContext('2d');
+let confPieces = [], confActive = false, confAnimId = null;
+
+function initConfetti() {
+  confCanvas.width = window.innerWidth;
+  confCanvas.height = window.innerHeight;
+}
+initConfetti();
+
+function launchConfetti() {
+  confPieces = [];
+  for (let i = 0; i < 120; i++) {
+    confPieces.push({
+      x: Math.random() * confCanvas.width,
+      y: -20,
+      vx: (Math.random() - 0.5) * 5,
+      vy: Math.random() * 4 + 2,
+      r: Math.random() * 7 + 3,
+      color: ['#fcd34d','#f59e0b','#fff','#10b981','#6ee7b7','#fbbf24'][Math.floor(Math.random()*6)],
+      rot: Math.random() * 360,
+      rotV: (Math.random()-0.5)*6,
+      life: 1,
+      decay: Math.random()*0.008+0.004,
+    });
+  }
+  confCanvas.classList.add('active');
+  confActive = true;
+  animateConfetti();
+}
+
+function animateConfetti() {
+  confCtx.clearRect(0,0,confCanvas.width,confCanvas.height);
+  let alive = false;
+  confPieces.forEach(p => {
+    if (p.life <= 0) return;
+    p.life -= p.decay;
+    p.x += p.vx; p.y += p.vy;
+    p.vy += 0.08;
+    p.rot += p.rotV;
+    if (p.y < confCanvas.height + 30) alive = true;
+    confCtx.save();
+    confCtx.globalAlpha = Math.max(0, p.life);
+    confCtx.translate(p.x, p.y);
+    confCtx.rotate(p.rot * Math.PI/180);
+    confCtx.fillStyle = p.color;
+    confCtx.fillRect(-p.r/2, -p.r/2, p.r, p.r * 0.6);
+    confCtx.restore();
+  });
+  if (alive) {
+    confAnimId = requestAnimationFrame(animateConfetti);
+  } else {
+    confCanvas.classList.remove('active');
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// AUDIO
+// ═══════════════════════════════════════════════════════════════
+let audioCtx = null;
+let ambientOsc = null, ambientGain = null;
+
+function initAudio() {
+  if (audioCtx) return;
+  try {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    ambientGain = audioCtx.createGain();
+    ambientGain.gain.setValueAtTime(0, audioCtx.currentTime);
+    ambientGain.connect(audioCtx.destination);
+    playAmbient();
+  } catch(e) {}
+}
+
+function playAmbient() {
+  if (!audioCtx || state.muted) return;
+  // Gentle ethereal ambient — layered sine waves
+  const freqs = [110, 165, 220, 330];
+  freqs.forEach((f, i) => {
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = f;
+    g.gain.value = 0.015 / (i + 1);
+    osc.connect(g); g.connect(ambientGain);
+    osc.start();
+  });
+  ambientGain.gain.setTargetAtTime(0.4, audioCtx.currentTime, 3);
+}
+
+function playTap() {
+  if (!audioCtx || state.muted) return;
+  try {
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'sine'; osc.frequency.value = 880;
+    g.gain.setValueAtTime(0.12, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
+    osc.connect(g); g.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + 0.4);
+  } catch(e){}
+}
+
+function playWhoosh() {
+  if (!audioCtx || state.muted) return;
+  try {
+    const bufSize = audioCtx.sampleRate * 0.3;
+    const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) data[i] = (Math.random()*2-1) * (1 - i/bufSize);
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    const filt = audioCtx.createBiquadFilter();
+    filt.type = 'bandpass'; filt.frequency.value = 800;
+    const g = audioCtx.createGain();
+    g.gain.value = 0.08;
+    src.connect(filt); filt.connect(g); g.connect(audioCtx.destination);
+    src.start();
+  } catch(e){}
+}
+
+function playBell() {
+  if (!audioCtx || state.muted) return;
+  try {
+    [440, 554, 659, 880].forEach((f, i) => {
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'sine'; osc.frequency.value = f;
+      const t = audioCtx.currentTime + i * 0.12;
+      g.gain.setValueAtTime(0.08, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 1.2);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + 1.2);
+    });
+  } catch(e){}
+}
+
+function toggleMute() {
+  state.muted = !state.muted;
+  const btn = document.getElementById('mute-btn');
+  if (state.muted) {
+    btn.textContent = '🔇 Off';
+    if (ambientGain) ambientGain.gain.setTargetAtTime(0, audioCtx.currentTime, 1);
+  } else {
+    btn.textContent = '🔊 On';
+    initAudio();
+    if (ambientGain) ambientGain.gain.setTargetAtTime(0.4, audioCtx.currentTime, 1);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LANGUAGE
+// ═══════════════════════════════════════════════════════════════
+function selectLang(lang) {
+  state.lang = lang;
+  document.getElementById('pill-en').classList.toggle('selected', lang === 'en');
+  document.getElementById('pill-ur').classList.toggle('selected', lang === 'ur');
+  const ni = document.getElementById('name-input');
+  const btn = document.getElementById('s1-btn');
+  const npm = document.getElementById('s1-name-prompt');
+  const op = document.getElementById('s1-opening');
+
+  ni.placeholder = C().placeholder;
+  ni.className = 'glow-input' + (isUrdu() ? ' urdu' : '');
+  btn.textContent = C().cta;
+  btn.className = 'cta-btn' + (isUrdu() ? ' urdu' : '');
+  npm.textContent = C().namePrompt;
+  npm.className = isUrdu() ? 'urdu' : '';
+  op.textContent = C().opening;
+  op.className = 'reveal shown' + (isUrdu() ? ' urdu' : '');
+  updateFloatingToggle();
+}
+
+function toggleLang() {
+  const newLang = state.lang === 'en' ? 'ur' : 'en';
+  state.lang = newLang;
+  applyLangEverywhere();
+  updateFloatingToggle();
+  saveState();
+}
+
+function applyLangEverywhere() {
+  selectLang(state.lang);
+  // Update data-en/data-ur elements
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.textContent = isUrdu() ? el.dataset.ur : el.dataset.en;
+    if (isUrdu()) el.classList.add('urdu'); else el.classList.remove('urdu');
+  });
+}
+
+function updateFloatingToggle() {
+  document.getElementById('lang-toggle').textContent = state.lang === 'en' ? 'اردو' : 'EN';
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SECTION TRANSITIONS
+// ═══════════════════════════════════════════════════════════════
+function goToSection(n) {
+  const current = document.querySelector('.section.active');
+  if (current) { current.classList.remove('active'); current.classList.add('exit'); setTimeout(()=>current.classList.remove('exit'),900); }
+  const next = document.getElementById('s'+n);
+  if (!next) return;
+  setTimeout(() => { next.classList.add('active'); }, 100);
+  state.currentSection = n;
+
+  if (n === 2) setupSection2();
+  if (n === 3) setTimeout(startChat, 400);
+  if (n === 4) startClimax();
+  if (n === 5) startFinale();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SECTION 1
+// ═══════════════════════════════════════════════════════════════
+function submitName() {
+  const val = document.getElementById('name-input').value.trim();
+  if (!val) {
+    document.getElementById('name-input').focus();
+    shakEl(document.getElementById('name-input'));
+    return;
+  }
+  state.name = val;
+  saveState();
+  initAudio();
+  playBell();
+  spawnGoldParticles(window.innerWidth/2, window.innerHeight/2, 16);
+
+  // Transition with welcome message
+  const card = document.querySelector('.glass-card');
+  const welcome = document.createElement('p');
+  welcome.style.cssText = 'font-family:Cormorant Garamond,serif;font-size:clamp(1.2rem,5vw,1.7rem);color:var(--gold-glow);text-align:center;font-weight:300;line-height:1.6;padding:20px 0;';
+  welcome.textContent = C().welcomeBack(state.name);
+  if (isUrdu()) welcome.classList.add('urdu');
+  card.style.transition = 'opacity 0.5s ease';
+  card.style.opacity = '0';
+  document.getElementById('s1-opening').style.opacity = '0';
+  setTimeout(() => {
+    card.replaceWith(welcome);
+    welcome.style.opacity = '0';
+    welcome.style.transition = 'opacity 1s ease, transform 1s ease';
+    welcome.style.transform = 'translateY(20px)';
+    setTimeout(() => { welcome.style.opacity = '1'; welcome.style.transform = 'translateY(0)'; }, 50);
+    setTimeout(() => goToSection(2), 2200);
+  }, 500);
+}
+
+function shakEl(el) {
+  el.style.animation = 'none';
+  el.style.borderColor = 'rgba(239,68,68,0.6)';
+  el.style.boxShadow = '0 0 0 3px rgba(239,68,68,0.15)';
+  setTimeout(() => { el.style.borderColor=''; el.style.boxShadow=''; }, 800);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// MOON HOLD
+// ═══════════════════════════════════════════════════════════════
+let moonHoldTimer = null;
+function holdMoon(on) {
+  const moon = document.getElementById('moon');
+  if (!moon) return;
+  if (on) {
+    moon.classList.add('held');
+    playTap();
+    moonHoldTimer = setTimeout(() => {
+      // Stars ripple
+      stars.forEach(s => { s.twinkle += Math.PI; });
+      spawnGoldParticles(window.innerWidth/2, 180, 20);
+      playBell();
+    }, 800);
+  } else {
+    clearTimeout(moonHoldTimer);
+    moon.classList.remove('held');
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SECTION 2 — INTERACTIVE JOURNEY
+// ═══════════════════════════════════════════════════════════════
+function setupSection2() {
+  const w = document.getElementById('s2-welcome');
+  const s = document.getElementById('s2-sub');
+  w.textContent = C().welcomeBack(state.name);
+  w.className = isUrdu() ? 'urdu' : '';
+  s.textContent = C().s2Sub;
+  s.className = isUrdu() ? 'urdu' : '';
+
+  document.getElementById('curtain-content').textContent = C().curtainMsg;
+  document.getElementById('curtain-content').className = isUrdu() ? 'urdu' : '';
+  document.getElementById('envelope-msg').textContent = C().envMsg;
+  document.getElementById('envelope-msg').className = 'envelope-msg' + (isUrdu() ? ' urdu' : '');
+  const hint = document.getElementById('moon-hold-hint');
+  hint.textContent = C().moonHoldHint;
+  hint.className = isUrdu() ? 'urdu' : '';
+  const envHint = document.getElementById('env-hint');
+  envHint.textContent = C().tapEnv;
+  envHint.className = isUrdu() ? 'urdu' : '';
+
+  state.interactionsComplete = 0;
+  checkS2Complete();
+}
+
+function triggerLantern(id) {
+  const el = document.getElementById(id);
+  if (!el || el.classList.contains('rising')) return;
+  el.classList.add('rising');
+  playTap();
+  spawnGoldParticles(el.getBoundingClientRect().left + 20, el.getBoundingClientRect().top + 20, 12);
+  state.lanternsDone++;
+  if (state.lanternsDone >= 3) { state.interactionsComplete = Math.max(state.interactionsComplete, 1); checkS2Complete(); }
+}
+
+function openEnvelope() {
+  if (state.envelopeOpen) return;
+  state.envelopeOpen = true;
+  const icon = document.getElementById('env-icon');
+  const msg = document.getElementById('envelope-msg');
+  const hint = document.getElementById('env-hint');
+  icon.style.transition = 'all 0.5s ease';
+  icon.textContent = '📨';
+  setTimeout(() => { icon.textContent = '💬'; playWhoosh(); }, 300);
+  setTimeout(() => { msg.classList.add('shown'); hint.style.opacity = '0'; }, 600);
+  playTap();
+  spawnGoldParticles(document.getElementById('envelope-wrap').getBoundingClientRect().left + 40, document.getElementById('envelope-wrap').getBoundingClientRect().top + 40, 10);
+  state.interactionsComplete = Math.max(state.interactionsComplete, 2);
+  checkS2Complete();
+}
+
+function openCurtain() {
+  if (state.curtainOpen) return;
+  state.curtainOpen = true;
+  document.getElementById('curtain').classList.add('open');
+  playWhoosh();
+  setTimeout(() => playBell(), 800);
+  spawnGoldParticles(window.innerWidth/2, window.innerHeight/2, 14);
+  state.interactionsComplete = Math.max(state.interactionsComplete, 3);
+  checkS2Complete();
+}
+
+function checkS2Complete() {
+  const btn = document.getElementById('s2-btn');
+  if (!btn) return;
+  const span = btn.querySelector('span');
+  if (span) {
+    span.textContent = C().continueJourney;
+    if (isUrdu()) span.classList.add('urdu'); else span.classList.remove('urdu');
+  }
+  if (state.curtainOpen || (state.lanternsDone >= 2 && state.envelopeOpen)) {
+    btn.style.opacity = '1';
+    btn.style.pointerEvents = 'all';
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SECTION 3 — CHAT
+// ═══════════════════════════════════════════════════════════════
+let chatQueue = [];
+let chatRunning = false;
+
+function startChat() {
+  const body = document.getElementById('chat-body');
+  body.innerHTML = '';
+  document.getElementById('quick-replies').style.display = 'none';
+  document.getElementById('quick-replies').innerHTML = '';
+  const statusEl = document.getElementById('chat-status-text');
+  statusEl.textContent = C().chatStatus;
+  chatQueue = C().chatMessages.map(fn => fn(state.name));
+  chatRunning = false;
+  runNextChat();
+}
+
+function runNextChat() {
+  if (chatRunning) return;
+  if (chatQueue.length === 0) {
+    setTimeout(showQuickReplies, 600);
+    return;
+  }
+  chatRunning = true;
+  const msg = chatQueue.shift();
+  const delay = 1500;
+  addTypingIndicator();
+  setTimeout(() => {
+    removeTypingIndicator();
+    addChatBubble('imran', msg);
+    playWhoosh();
+    chatRunning = false;
+    if (chatQueue.length > 0) setTimeout(runNextChat, 1200);
+    else setTimeout(showQuickReplies, 800);
+  }, delay + msg.length * 18);
+}
+
+function addTypingIndicator() {
+  const body = document.getElementById('chat-body');
+  const row = document.createElement('div');
+  row.className = 'bubble-row';
+  row.id = 'typing-row';
+  row.innerHTML = `<div class="bubble-mini-avatar">IA</div><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>`;
+  body.appendChild(row);
+  body.scrollTop = body.scrollHeight;
+}
+
+function removeTypingIndicator() {
+  const r = document.getElementById('typing-row');
+  if (r) r.remove();
+}
+
+function addChatBubble(who, text, isUser) {
+  const body = document.getElementById('chat-body');
+  const row = document.createElement('div');
+  row.className = 'bubble-row' + (isUser ? ' user' : '');
+  const urduClass = isUrdu() ? ' urdu' : '';
+  if (isUser) {
+    row.innerHTML = `<div class="bubble user-bubble${urduClass}">${text}</div>`;
+  } else {
+    row.innerHTML = `<div class="bubble-mini-avatar">IA</div><div class="bubble imran${urduClass}"></div>`;
+    body.appendChild(row);
+    body.scrollTop = body.scrollHeight;
+    // Typewriter
+    const bubble = row.querySelector('.bubble');
+    typewriterEffect(bubble, text);
+    return;
+  }
+  body.appendChild(row);
+  body.scrollTop = body.scrollHeight;
+}
+
+function typewriterEffect(el, text, speed) {
+  const chars = [...text];
+  const baseSpeed = isUrdu() ? 35 : 28;
+  speed = speed || baseSpeed;
+  let i = 0;
+  el.textContent = '';
+  const interval = setInterval(() => {
+    el.textContent += chars[i] || '';
+    i++;
+    const body = document.getElementById('chat-body');
+    if (body) body.scrollTop = body.scrollHeight;
+    if (i >= chars.length) clearInterval(interval);
+  }, speed + Math.random() * 20);
+}
+
+function showQuickReplies() {
+  const qrDiv = document.getElementById('quick-replies');
+  qrDiv.style.display = 'flex';
+  qrDiv.innerHTML = '';
+  C().quickReplies.forEach((qr, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'qr-btn' + (isUrdu() ? ' urdu' : '');
+    btn.textContent = qr.text;
+    btn.style.animationDelay = (i * 0.1) + 's';
+    btn.onclick = () => handleQuickReply(qr, btn);
+    qrDiv.appendChild(btn);
+  });
+}
+
+function handleQuickReply(qr, btn) {
+  playTap();
+  // Disable all QR buttons
+  document.querySelectorAll('.qr-btn').forEach(b => { b.style.opacity='0.4'; b.style.pointerEvents='none'; });
+
+  // User bubble
+  addChatBubble('user', qr.text, true);
+  playWhoosh();
+
+  // Imran replies after delay
+  setTimeout(() => {
+    addTypingIndicator();
+    setTimeout(() => {
+      removeTypingIndicator();
+      addChatBubble('imran', qr.reply);
+      playWhoosh();
+      document.getElementById('quick-replies').style.display = 'none';
+      // Transition to section 4
+      setTimeout(() => goToSection(4), 2800);
+    }, 1800);
+  }, 600);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SECTION 4 — CLIMAX
+// ═══════════════════════════════════════════════════════════════
+function startClimax() {
+  launchConfetti();
+  playBell();
+  setTimeout(() => {
+    document.getElementById('calligraphy-text').classList.add('shown');
+    playBell();
+  }, 800);
+  const sub = document.getElementById('s4-sub');
+  sub.textContent = C().s4Sub;
+  sub.className = isUrdu() ? 'urdu' : '';
+
+  // Add more gold particles across the screen
+  for (let i = 0; i < 5; i++) {
+    setTimeout(() => spawnGoldParticles(Math.random()*window.innerWidth, Math.random()*window.innerHeight, 10), i*400);
+  }
+
+  setTimeout(() => goToSection(5), 3800);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SECTION 5 — FINALE
+// ═══════════════════════════════════════════════════════════════
+function startFinale() {
+  const fin = C().finale;
+  const h1 = document.getElementById('finale-h1');
+  const p1 = document.getElementById('finale-p1');
+  const p2 = document.getElementById('finale-p2');
+  const p3 = document.getElementById('finale-p3');
+  const sig = document.getElementById('finale-sig');
+
+  h1.textContent = fin.h1(state.name);
+  p1.textContent = fin.p1;
+  p2.textContent = fin.p2;
+  p3.textContent = fin.p3;
+  sig.textContent = fin.sig;
+
+  const applyUrdu = (el) => { if (isUrdu()) el.classList.add('urdu'); else el.classList.remove('urdu'); };
+  [h1,p1,p2,sig].forEach(applyUrdu);
+
+  ['ft1','ft2','ft3','ft4'].forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    setTimeout(() => { el.classList.add('shown'); playTap(); }, 600 + i * 1400);
+  });
+
+  setTimeout(() => {
+    document.getElementById('end-btns').style.opacity = '1';
+    const rl = document.getElementById('replay-label');
+    const sl = document.getElementById('share-label');
+    rl.textContent = C().replay;
+    sl.textContent = C().share;
+    if (isUrdu()) { rl.classList.add('urdu'); sl.classList.add('urdu'); }
+    launchConfetti();
+    playBell();
+  }, 6400);
+
+  // Continuous fireworks in finale
+  let fpInterval = setInterval(() => {
+    if (state.currentSection !== 5) { clearInterval(fpInterval); return; }
+    const x = Math.random() * window.innerWidth;
+    const y = Math.random() * (window.innerHeight * 0.6) + 40;
+    spawnGoldParticles(x, y, 12);
+    setTimeout(() => launchConfetti(), 200);
+  }, 2200);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════════════════
+function spawnGoldParticles(x, y, count) {
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('div');
+    p.className = 'gold-particle';
+    const angle = (Math.PI * 2 / count) * i + Math.random() * 0.5;
+    const dist = 60 + Math.random() * 100;
+    p.style.left = x + 'px';
+    p.style.top = y + 'px';
+    p.style.setProperty('--tx', (Math.cos(angle) * dist) + 'px');
+    p.style.setProperty('--ty', (Math.sin(angle) * dist - 60) + 'px');
+    p.style.background = Math.random() > 0.5 ? '#fcd34d' : '#fff';
+    p.style.width = (Math.random()*5+3) + 'px';
+    p.style.height = p.style.width;
+    p.style.animationDelay = (Math.random()*300) + 'ms';
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 2000);
+  }
+}
+
+function saveState() {
+  try { localStorage.setItem('eid_state', JSON.stringify({ name: state.name, lang: state.lang })); } catch(e){}
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function replayExperience() {
+  // Reset interactive states
+  state.interactionsComplete = 0;
+  state.lanternsDone = 0;
+  state.envelopeOpen = false;
+  state.curtainOpen = false;
+  state.chatDone = false;
+
+  // Reset all sections
+  document.querySelectorAll('.section').forEach(s => { s.classList.remove('active','exit'); });
+
+  // Restore S1 UI
+  const s1 = document.getElementById('s1');
+  // Restore card if it was replaced
+  const s1Inner = document.getElementById('s1-inner');
+  s1Inner.innerHTML = '';
+
+  // Rebuild S1
+  s1Inner.innerHTML = `
+    <div id="moon" onmousedown="holdMoon(true)" onmouseup="holdMoon(false)" ontouchstart="holdMoon(true)" ontouchend="holdMoon(false)"></div>
+    <p id="s1-opening" class="reveal shown" style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,4.5vw,1.5rem);color:rgba(255,255,255,0.72);text-align:center;font-style:italic;line-height:1.8;max-width:340px;">
+      ${C().opening}
+    </p>
+    <div class="glass-card reveal shown" style="display:flex;flex-direction:column;gap:18px;margin-top:4px;">
+      <p id="s1-name-prompt" style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,4.5vw,1.4rem);color:rgba(255,255,255,0.82);text-align:center;font-style:italic;line-height:1.6;">
+        ${C().namePrompt}
+      </p>
+      <input id="name-input" class="glow-input${isUrdu()?' urdu':''}" type="text" placeholder="${C().placeholder}" maxlength="32" autocomplete="off" autocorrect="off" spellcheck="false" value="${state.name}" />
+      <div>
+        <p style="font-size:0.78rem;color:rgba(255,255,255,0.35);text-align:center;margin-bottom:10px;letter-spacing:0.5px;">CHOOSE LANGUAGE</p>
+        <div class="lang-pills">
+          <button class="lang-pill${state.lang==='en'?' selected':''}" id="pill-en" onclick="selectLang('en')">🇬🇧 English</button>
+          <button class="lang-pill${state.lang==='ur'?' selected':''}" id="pill-ur" onclick="selectLang('ur')">🇵🇰 اردو</button>
+        </div>
+      </div>
+      <button class="cta-btn${isUrdu()?' urdu':''}" id="s1-btn" onclick="submitName()">${C().cta}</button>
+    </div>
+  `;
+
+  // Reset calligraphy
+  document.getElementById('calligraphy-text').classList.remove('shown');
+  // Reset finale texts
+  ['ft1','ft2','ft3','ft4'].forEach(id => document.getElementById(id)?.classList.remove('shown'));
+  document.getElementById('end-btns').style.opacity = '0';
+  // Reset curtain
+  document.getElementById('curtain').classList.remove('open');
+  // Reset lanterns
+  state.lanternsDone = 0;
+  ['lantern1','lantern2','lantern3'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.remove('rising');
+      el.style.opacity = '1';
+      el.style.transform = '';
+      el.style.animation = '';
+      // Force reflow
+      void el.offsetWidth;
+      el.style.animation = null;
+    }
+  });
+  // Reset envelope
+  document.getElementById('env-icon').textContent = '💌';
+  document.getElementById('envelope-msg').classList.remove('shown');
+  const envHint = document.getElementById('env-hint');
+  if (envHint) { envHint.style.opacity = '1'; envHint.textContent = C().tapEnv; }
+  // Reset s2 btn
+  const s2btn = document.getElementById('s2-btn');
+  if (s2btn) { s2btn.style.opacity = '0'; s2btn.style.pointerEvents = 'none'; }
+
+  state.currentSection = 1;
+  s1.classList.add('active');
+}
+
+function shareExperience() {
+  const url = window.location.href;
+  if (navigator.share) {
+    navigator.share({ title: 'Eid Mubarak from Imran Af 🌙', text: 'Someone made something beautiful for you this Eid ✨', url });
+  } else {
+    navigator.clipboard.writeText(url).then(() => showToast(C().toastCopied)).catch(() => showToast(C().toastCopied));
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════════
+function init() {
+  // Pre-fill name if saved
+  const ni = document.getElementById('name-input');
+  if (ni && state.name) ni.value = state.name;
+
+  // Apply language
+  selectLang(state.lang);
+  updateFloatingToggle();
+
+  // Stagger reveal animations
+  setTimeout(() => {
+    document.querySelectorAll('#s1 .reveal').forEach((el, i) => {
+      setTimeout(() => el.classList.add('shown'), 300 + i * 600);
+    });
+  }, 200);
+
+  // Enter key submit
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && state.currentSection === 1) submitName();
+  });
+}
+
+init();
+</script>
+</body>
+</html>
